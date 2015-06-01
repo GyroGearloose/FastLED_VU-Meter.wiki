@@ -1,0 +1,43 @@
+# Welcome to the FastLED_VU-Meter wiki!
+
+MSGEQ7 Seven Band Equalizer
+
+An Arduino UNO shall read the stereo signal of a home stereo system.
+ 
+Datasheet: https://www.sparkfun.com/datasheets/Components/General/MSGEQ7.pdf
+
+The seven band graphic equalizer IC is a CMOS chip that divides the audio spectrum into seven bands, 63Hz, 160Hz, 400Hz, 1kHz, 2.5kHz, 6.25kHz and 16kHz. The seven frequencies are peak detected and multiplexed to the output to provide a DC representation of the amplitude of each band.
+
+![Pinout](I:\Arduino\Projects\Sound\MSGEQ7\DataSheets\MSGEQ7 pinout.jpg)
+
+
+
+
+
+The MSGEQ7 reads the frequency bands
+of only one stereo channel. The schematics
+shows how to connect both channels to get
+the summed up result of Left and Right.
+If Left and Right shall be displayed separately, two MSGEQ7 are needed.
+However, Strobe and Reset can be in parallel to save pins (and processing time) on the µController side. 
+
+A PC/Laptop soundcard provides a stereo signal of typical 600 mVpp. With this signal the MSGEQ7 works just fine. Just use a Y-adapter and a 3.5mm male cable.
+
+Connecting the MSGEQ7 to a home stereo system is not so simple. Connecting it to the headphone output switches the main speakers off. Therefore the connection has to be made to the main speaker channels, which provides an output signal of 16 Vpp. 
+To the circuit above an additional voltage divider had to be added. Please measure with an oscilloscope the values of your own system.
+The necessary values of the stereo pot (Z1) and second Resistor (Z2) can be calculated here:
+[http://www.sengpielaudio.com/calculator-voltagedivider.htm](http://www.sengpielaudio.com/calculator-voltagedivider.htm)
+
+A dampening of around 29dB (= 95%) is needed and Z1 with 1 KOhm (had this stereo pot available) and Z2 with 39 Ohm was selected. Testing the circuit with 12V DC made with a little column of smoke an error obviously. Although the speaker signal would never be a DC, around 6 Watts were literally burned over the resistor. Anything that is parasitically taken from speaker signals should be high impedance. 
+The right values were a 100KOhm stereo pot and two 3.9KOhm resistors.
+
+Connecting it to the µController there were different levels between Left and Right channel. This could be compensated in the software but the circuit should compensate this at the source.
+Reason was that the stereo pot (Piher) showed different values on each channel
+
+R_max:  L:   87.5    R:   92.1       Kohm
+
+R_zero: L:   41.7    R:   40.7       Ohm
+
+Two additional Trimmer Pots (Cermet) in series to Z1 did the trick. Please observe that these pots have to be inserted before the Z2 Resistors. Placing them behind the 22K resistor of the MSGEQ7 input (pin 5) has no effect.
+Now the circuit can be balanced properly.
+
