@@ -139,5 +139,5 @@ The MSGEQ7 reading part was taken from
 
 `LEDS.show();`
 
-## For the desired effects one can play with the values….
+## For the desired effects please feel free to play with the values….
 
