@@ -27,7 +27,7 @@ To the circuit above an additional voltage divider had to be added. Please measu
 The necessary values of the stereo pot (Z1) and second Resistor (Z2) can be calculated here:
 [http://www.sengpielaudio.com/calculator-voltagedivider.htm](http://www.sengpielaudio.com/calculator-voltagedivider.htm)
 
-A dampening of around 29dB (= 95%) is needed and Z1 with 1 KOhm (had this stereo pot available) and Z2 with 39 Ohm was selected. Testing the circuit with 12V DC made with a little column of smoke an error obviously. Although the speaker signal would never be a DC, around 6 Watts were literally burned over the resistor. Anything that is parasitically taken from speaker signals should be high impedance. 
+A dampening of around 29dB (= 95%) is needed and Z1 with 1 KOhm (had this stereo pot available) and Z2 with 39 Ohm was selected. Testing the circuit with 12V DC made with a little column of smoke an error obvious. Although the speaker signal would never be a DC (otherwise the same smoke would come out of your speakers), around 6 Watts were literally burned over the resistor. Anything that is parasitically taken from speaker signals should be high impedance. 
 The right values were a 100KOhm stereo pot and two 3.9KOhm resistors.
 
 Connecting it to the µController there were different levels between Left and Right channel. This could be compensated in the software but the circuit should compensate this at the source.
