@@ -55,17 +55,29 @@ The MSGEQ7 reading part was taken from
 [http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/](http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/)
 
 `void readMSGEQ7()              // Function to read 7 band equalizers`
+
 `{`
+
  `digitalWrite(res, HIGH);`
+
  `digitalWrite(res, LOW);`
+
  `for(band=0; band <7; band++)`
+
  `{`
+
  `digitalWrite(strobe,LOW);     // strobe pin on the shield - kicks the IC up to the next band `
+
  `delayMicroseconds(30); `
+
  `left[band]  = analogRead(0);  // store left band reading`
+
  `right[band] = analogRead(1);  // ... and the right`
+
  `digitalWrite(strobe,HIGH); `
+
  `}`
+
 `}`
 
 In the loop the values are read and then summed up:
