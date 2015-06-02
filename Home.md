@@ -8,7 +8,7 @@ Datasheet: https://www.sparkfun.com/datasheets/Components/General/MSGEQ7.pdf
 
 The seven band graphic equalizer IC is a CMOS chip that divides the audio spectrum into seven bands, 63Hz, 160Hz, 400Hz, 1kHz, 2.5kHz, 6.25kHz and 16kHz. The seven frequencies are peak detected and multiplexed to the output to provide a DC representation of the amplitude of each band.
 
-![Pinout](I:\Arduino\Projects\Sound\MSGEQ7\DataSheets\MSGEQ7 pinout.jpg)
+![msgeq7 pinout](https://cloud.githubusercontent.com/assets/5471090/7929140/d33c45d4-08fa-11e5-83d0-5c840cf3f884.jpg)
 
 
 
