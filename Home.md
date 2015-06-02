@@ -1,6 +1,6 @@
 # Welcome to the FastLED_VU-Meter wiki!
 
-MSGEQ7 Seven Band Equalizer
+### MSGEQ7 Seven Band Equalizer
 
 An Arduino UNO shall read the stereo signal of a home stereo system.
  
@@ -44,5 +44,7 @@ Now the circuit can be balanced properly.
 
 ![](https://cloud.githubusercontent.com/assets/5471090/7929216/a7c84988-08fb-11e5-9421-ae07ec268ae1.jpg)
 
+## Hardware
 
+![](https://cloud.githubusercontent.com/assets/5471090/7929420/049d9eea-08fe-11e5-8805-2a4b4f04ceb2.jpg)
 
