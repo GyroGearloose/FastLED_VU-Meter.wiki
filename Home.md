@@ -46,3 +46,61 @@ Now the circuit can be balanced properly.
 ## Hardware
 
 ![](https://cloud.githubusercontent.com/assets/5471090/7929420/049d9eea-08fe-11e5-8805-2a4b4f04ceb2.jpg)
+
+
+## Arduino Part
+
+A Dotstar Strip from Adafruit with 144 LEDs /m shall virtually divided in the middle and the sound levels for left and right channel shall propagate to the outside, just like a VU-meter. 
+The MSGEQ7 reading part was taken from
+[http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/](http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/)
+
+void readMSGEQ7()
+         // Function to read 7 band equalizers
+{
+ digitalWrite(res, HIGH);
+ digitalWrite(res, LOW);
+ for(band=0; band <7; band++)
+ {
+ digitalWrite(strobe,LOW);     // strobe pin on the shield - kicks the IC up to the next band 
+ delayMicroseconds(30); 
+ left[band]  = analogRead(0);  // store left band reading
+ right[band] = analogRead(1);  // ... and the right
+ digitalWrite(strobe,HIGH); 
+ }
+}
+
+In the loop the values are read and then summed up:
+void loop() {
+  readMSGEQ7();
+  for (band = 0; band < 7; band++)
+ {
+LEFT = (left[0] + left[1] + left[2] + left[3] + left[4] + left[5] + left[6]);
+RIGHT = (right[0] + right[1] + right[2] + right[3] + right[4] + right[5] + right[6]);
+BASS = (left[0] + left[1] + right[0] + right[1])/5;
+MID  = (left[2] + left[3] + right[2] + right[3]);
+TREM = (left[4] + left[5] + right[4] + right[5]);
+
+Then the values are converted in 0..255 and constrained
+LEFT  = constrain(map(LEFT,  500, 3800,  73, 144), 73, 144);
+RIGHT = constrain(map(RIGHT, 500, 3800,  70,   1),  1,  70);
+BASS  = constrain(map(BASS,    0,  350, 255,   0),  0, 255);
+MID   = constrain(map(MID,   400, 1200,   0, 255),  0, 255);
+TREM  = constrain(map(TREM,  500, 1600,   0, 255),  0, 255);
+
+And finally the values are displayed on the stripe
+FastLED.clear();
+for (int L = 73; L <= LEFT; L++) {
+left_array[L] = left_array[L+1];
+//leds [L] = CRGB(LEFT, BASS, 0);
+leds [L] = CHSV(TREM, 187, BASS);
+}
+
+for (int R = 70; R >= RIGHT; R--) {
+//leds [R] = CHSV(BASS, 187, 128 );
+leds [R] = CHSV(TREM, 187, BASS );
+}
+
+LEDS.show();
+
+For the desired effects one can play with the values….
+
