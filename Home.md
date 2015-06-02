@@ -54,7 +54,7 @@ A Dotstar Strip from Adafruit with 144 LEDs /m shall virtually divided in the mi
 The MSGEQ7 reading part was taken from
 [http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/](http://tronixstuff.com/2013/01/31/tutorial-arduino-and-the-msgeq7-spectrum-analyzer/)
 
-[The code can be retrieved here](https://gist.github.com/GyroGearloose/27fee187047758c767aa)
+[The complete Arduino code can be retrieved here](https://gist.github.com/GyroGearloose/27fee187047758c767aa)
 
 
 `void readMSGEQ7()              // Function to read 7 band equalizers`
