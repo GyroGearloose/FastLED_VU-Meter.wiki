@@ -1,9 +1,8 @@
 # Welcome to the FastLED_VU-Meter wiki!
 
-### MSGEQ7 Seven Band Equalizer
+## An Arduino UNO shall read the stereo signal of a home stereo system.
 
-An Arduino UNO shall read the stereo signal of a home stereo system.
- 
+### MSGEQ7 Seven Band Equalizer 
 Datasheet: https://www.sparkfun.com/datasheets/Components/General/MSGEQ7.pdf
 
 The seven band graphic equalizer IC is a CMOS chip that divides the audio spectrum into seven bands, 63Hz, 160Hz, 400Hz, 1kHz, 2.5kHz, 6.25kHz and 16kHz. The seven frequencies are peak detected and multiplexed to the output to provide a DC representation of the amplitude of each band.
@@ -47,4 +46,3 @@ Now the circuit can be balanced properly.
 ## Hardware
 
 ![](https://cloud.githubusercontent.com/assets/5471090/7929420/049d9eea-08fe-11e5-8805-2a4b4f04ceb2.jpg)
-
