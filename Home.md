@@ -56,6 +56,9 @@ The MSGEQ7 reading part was taken from
 
 [The complete Arduino code can be retrieved here](https://gist.github.com/GyroGearloose/27fee187047758c767aa)
 
+### A short walk-through the sketch:
+
+## Read the analog values on A0 and A1
 
 `void readMSGEQ7()              // Function to read 7 band equalizers`
 
@@ -143,4 +146,3 @@ The MSGEQ7 reading part was taken from
 `LEDS.show();`
 
 ## For the desired effects please feel free to play with the values….
-
