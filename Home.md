@@ -9,7 +9,7 @@ Datasheet: https://www.sparkfun.com/datasheets/Components/General/MSGEQ7.pdf
 The seven band graphic equalizer IC is a CMOS chip that divides the audio spectrum into seven bands, 63Hz, 160Hz, 400Hz, 1kHz, 2.5kHz, 6.25kHz and 16kHz. The seven frequencies are peak detected and multiplexed to the output to provide a DC representation of the amplitude of each band.
 
 ![msgeq7 pinout](https://cloud.githubusercontent.com/assets/5471090/7929140/d33c45d4-08fa-11e5-83d0-5c840cf3f884.jpg)
-
+![circuit](https://cloud.githubusercontent.com/assets/5471090/7929187/6b71719e-08fb-11e5-8150-5f2832c59307.jpg)
 
 
 
@@ -34,10 +34,15 @@ The right values were a 100KOhm stereo pot and two 3.9KOhm resistors.
 Connecting it to the µController there were different levels between Left and Right channel. This could be compensated in the software but the circuit should compensate this at the source.
 Reason was that the stereo pot (Piher) showed different values on each channel
 
-R_max:  L:   87.5    R:   92.1       Kohm
-
-R_zero: L:   41.7    R:   40.7       Ohm
+![](https://cloud.githubusercontent.com/assets/5471090/7929290/7709dd06-08fc-11e5-9e82-c3fac93a4d37.jpg)
 
 Two additional Trimmer Pots (Cermet) in series to Z1 did the trick. Please observe that these pots have to be inserted before the Z2 Resistors. Placing them behind the 22K resistor of the MSGEQ7 input (pin 5) has no effect.
 Now the circuit can be balanced properly.
+![](https://cloud.githubusercontent.com/assets/5471090/7929198/8511392c-08fb-11e5-9526-d98cae3be1a5.jpg)
+
+## Layout of the components on a strip board
+
+![](https://cloud.githubusercontent.com/assets/5471090/7929216/a7c84988-08fb-11e5-9421-ae07ec268ae1.jpg)
+
+
 
