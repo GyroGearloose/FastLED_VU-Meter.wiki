@@ -80,7 +80,7 @@ The MSGEQ7 reading part was taken from
 
 `}`
 
-In the loop the values are read and then summed up:
+### In the loop the values are read and then summed up:
 
 `void loop() {`
 
@@ -101,7 +101,7 @@ In the loop the values are read and then summed up:
 `TREM = (left[4] + left[5] + right[4] + right[5]);`
 
 
-Then the values are converted in 0..255 and constrained
+### Then the values are converted in 0..255 and constrained
 
 `LEFT  = constrain(map(LEFT,  500, 3800,  73, 144), 73, 144);`
 
@@ -114,7 +114,7 @@ Then the values are converted in 0..255 and constrained
 `TREM  = constrain(map(TREM,  500, 1600,   0, 255),  0, 255);`
 
 
-And finally the values are displayed on the stripe
+### And finally the values are displayed on the stripe
 
 `FastLED.clear();`
 
